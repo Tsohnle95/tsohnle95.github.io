@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapNote · Tylon Sohnle</title>
+    <meta name="description" content="SnapNote is a native macOS tool for capturing a region, marking up the image and saving a note alongside it. Watch the Float editor in action.">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+    <script src="js/study-video.js" defer></script>
+  </head>
+  <body class="case-study" style="--key: #bff58d;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">SnapNote</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> SnapNote</h1>
+      <p class="lead">I built SnapNote to keep a screenshot and the change I want to make in one place. I can select part of the screen, mark it up and type a note without opening another app.</p>
+      <figure id="walkthrough">
+        <video class="study-video" width="1800" height="1350" muted loop playsinline controls preload="metadata"
+          poster="img/snapnote-float.jpg"
+          src="img/snapnote-float.mp4"
+          aria-label="SnapNote walkthrough. I select the Moonrise poster, box the 9:30 PM showtime, draw an arrow and type a request to add the 8 PM gate time. I copy the reference and note, then save the annotated poster.">
+          <a href="img/snapnote-float.mp4">Watch the SnapNote walkthrough</a>
+        </video>
+        <figcaption>SnapNote on macOS · 19 seconds. I staged a poster review in the Float editor. <a href="img/snapnote-moonrise.png">View the saved PNG</a></figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>Two times, one poster</h2>
+        <p>The film starts at 9:30 PM, but the gates open at 8. Writing “add 8 PM” leaves it unclear whether the start time has changed. I boxed the time I wanted to keep, drew an arrow to it and asked for the gate time on the line below.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Region capture</b>
+            <p>Press <kbd>⌘B</kbd> and drag to select an area. The Float editor appears near the pointer with the note field ready for typing.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Markup</b>
+            <p>The palette sits across the lower edge of the preview. I can draw freehand, add arrows and boxes, undo or redo a mark, or switch to Move to drag the window.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Copy</b>
+            <p>Click <code>capture.png</code> to edit the screenshot reference. Press <kbd>⌘C</kbd> to copy the reference and note together. The green check confirms the copy and the editor stays open.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Save</b>
+            <p>Press <kbd>⌘B</kbd> again or click Save. SnapNote writes the marked-up PNG, a Markdown note and JSON metadata to one local folder.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Discard</b>
+            <p>Escape, a right-click or the close button discards the draft. Discarding also removes the image that a copied path points to.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>I split the Rust app into a menu-bar process that handles the shortcut and a separate egui editor that runs only while I need it. Closing the editor releases the renderer and image buffers.</p>
+        <p>The editor scales the preview to fit the window. I store each mark relative to the image bounds so the arrow still lands on the right spot when SnapNote draws it on the full-resolution PNG. That work runs off the UI thread.</p>
+        <p>SnapNote stages the PNG before I start typing and writes the metadata last. The path is available as soon as I want to copy it, and an interrupted save stays out of Recent Captures.</p>
+      </div>
+      <div class="study-section">
+        <h2>Result</h2>
+        <p>I can paste the note and file path into a local coding agent that has access to the image. When I’m sending feedback to someone else, I attach the saved PNG and include the note.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="soundbar.html">Next project · Soundbar</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>

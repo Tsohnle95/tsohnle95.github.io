@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parakeet Keyboard · Tylon Sohnle</title>
+    <meta name="description" content="I added on-device speech recognition to HeliBoard so I could switch between typing and dictating in the same text field.">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+    <script src="js/study-video.js" defer></script>
+  </head>
+  <body class="case-study" style="--key: #a78bfa;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">Parakeet Keyboard</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> Parakeet Keyboard</h1>
+      <p class="lead">I added on-device speech recognition to HeliBoard so I could switch between typing and dictating in the same text field.</p>
+      <figure>
+        <video class="study-video" width="1080" height="1000" muted loop playsinline controls preload="metadata"
+          poster="img/parakeet-message.png"
+          src="img/parakeet-dictation.mp4"
+          aria-label="Simulated dictation. A tap starts recording, the stop button pulses, and a second tap inserts the message ‘I’ll meet you at the café in ten minutes.’">
+          <a href="img/parakeet-dictation.mp4">Watch the dictation demo</a>
+        </video>
+        <figcaption>Simulated dictation using my Galaxy S20 FE keyboard. Tap the microphone to record, then tap stop to insert the message.</figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>One key for recording and stopping</h2>
+        <p>An early version put a listening timer in the suggestion strip. It used space normally reserved for words and made the recording control easy to miss. I moved the feedback onto the microphone key itself. Once recording starts, that key pulses and changes to a stop button.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Tap to dictate</b>
+            <p>The microphone stays available in the keyboard’s suggestion strip.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Local recognition</b>
+            <p>After the model is installed, speech recognition runs on the phone without a network connection.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Text insertion</b>
+            <p>The keyboard inserts the transcript at the cursor with a trailing space.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Cancellation</b>
+            <p>Closing the keyboard cancels the recording. Each recording is limited to one minute.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>I started with HeliBoard’s existing layouts, dictionaries and autocorrect. My changes connect its voice key to a Kotlin recording controller and NVIDIA’s Parakeet TDT model through sherpa-onnx.</p>
+        <p>The controller collects audio with Android’s AudioRecord API. When the user stops, the recognizer processes the sample locally. Keeping the recognizer in memory avoids loading the model again for every short message.</p>
+        <figure>
+          <a href="img/parakeet-symbols.png"><img src="img/parakeet-symbols.png" alt="Parakeet’s number and symbol keys with the microphone in the upper right" width="1080" height="787"></a>
+          <figcaption>Switching to numbers and symbols keeps the microphone in the same place. I can start dictating without switching back to letters.</figcaption>
+        </figure>
+      </div>
+      <div class="study-section">
+        <h2>Result</h2>
+        <p>I can dictate a sentence, correct a word and continue typing without leaving the keyboard or sending the recording to a transcription service.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="snapnote.html">Next project · SnapNote</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>

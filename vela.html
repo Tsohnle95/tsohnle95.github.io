@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vela · Tylon Sohnle</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+    <script src="js/study-video.js" defer></script>
+  </head>
+  <body class="case-study" style="--key: #3e58e2;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">Vela</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> Vela</h1>
+      <p class="lead">I built Vela in Rust as a native macOS workspace. I can edit a file, ask a coding agent about the lines in front of me and review its changes in the same window.</p>
+      <figure id="walkthrough">
+        <video class="study-video" width="1920" height="1200" muted loop playsinline controls preload="metadata"
+          poster="img/vela-native.png"
+          src="img/vela-native.mp4"
+          aria-label="Vela in Midnight. I edit a playback timer, ask why 65 seconds displays as 1:5 and use Agent Mode to fix it. I review both diffs and run five tests in the terminal.">
+          <a href="img/vela-native.mp4">Watch the Vela walkthrough</a>
+        </video>
+        <figcaption>Vela · Midnight theme</figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>Keeping the code in view</h2>
+        <p>When I ask an agent about a bug, I usually have a file open and a theory about what went wrong. I want to check the answer against the code before I ask it to change anything. That’s why Vela starts with a conversation beside the editor and lets me expand it into Agent Mode when the task grows.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Agent panel</b>
+            <p>Follow a response as it streams in. Expand a tool call to inspect the command, output or file edit.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Agent Mode</b>
+            <p>Tile up to eight sessions. Each keeps its own draft, scroll position, model and permission requests.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Native editor</b>
+            <p>Split the editor, jump between files and resolve conflicts when another tool changes an open file.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Change review</b>
+            <p>Open a Git diff alongside the conversation to check what changed and why.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Terminal and browser</b>
+            <p>Run tests in a terminal or open a local preview while the agent keeps working.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>I built the interface with GPUI. A Rust engine runs file operations, Git commands and agent connections on Tokio. An adapter connects to the local OpenCode service and turns its event stream into updates for the session.</p>
+        <p>A single reply can include paragraphs, code, commands and several rounds of edits. Vela keeps those pieces in order and draws the visible portion of the transcript. Recently used sessions stay in memory so I can switch back to a long conversation without rebuilding it from scratch.</p>
+      </div>
+      <div class="study-section">
+        <h2>From a question to a tested fix</h2>
+        <p>In the walkthrough, I round the playback time down to whole seconds. The player still shows <code>1:5</code> where I expect <code>1:05</code>. In Agent Mode, I ask for a fix and tests around the minute boundary. I open Changes to compare the old and new labels, check the test cases for <code>0:59</code> and <code>1:00</code>, then run all five tests in the terminal.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="https://github.com/Tsohnle95/vela">View source on GitHub</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>

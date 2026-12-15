@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umbra · Tylon Sohnle</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+  </head>
+  <body class="case-study" style="--key: #22a722;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">Umbra</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> Umbra</h1>
+      <p class="lead">Umbra streams replies from Ollama into a browser chat interface and lets the reader cancel a response in progress.</p>
+      <figure>
+        <a href="img/main-chatbot.png"><img src="img/main-chatbot.png" alt="Umbra chat interface with conversation history" width="3020" height="1668"></a>
+        <figcaption>Umbra chat interface with conversation history</figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>A conversation with a reliable request lifecycle</h2>
+        <p>Umbra is a chat interface built against Ollama’s API, with no framework on the front end and a small Express service behind it. The work was less about the chat bubbles than the request lifecycle around them: replies stream in as they are generated, a response can be cancelled or timed out mid-stream, and the interface reports whether the backend is actually reachable.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Streamed replies</b>
+            <p>Fetch, a streamed reader and TextDecoder render Ollama responses as they arrive.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Cancellation and timeouts</b>
+            <p>An AbortController ties stopping and timing out to each request.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Saved context</b>
+            <p>Conversation context stays available between messages.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Visible backend health</b>
+            <p>A heartbeat checks a health endpoint so the interface can report when the backend is unavailable.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>A compact mobile composer</b>
+            <p>Starting prompts, model controls and message actions remain within reach.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Separated API responsibilities</b>
+            <p>Express routing, controllers, middleware and inference have clear boundaries.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>The Express backend separates routing, controllers, middleware and inference, so the parts that validate a request are not tangled with the parts that talk to the model. Replies stream to the browser through the Fetch API and a streamed reader, decoded with TextDecoder and rendered as they arrive rather than waiting for the full response.</p>
+        <p>An AbortController ties cancellation and timeouts to each request, and a heartbeat polls a health endpoint so the interface can show when the backend is unavailable instead of failing silently. The API is rate-limited per IP with proxy-aware client detection, validated input and an environment-configured CORS allowlist, and it logs requests with timing and user-agent data. The front end deploys on GitHub Pages and the API on Render.</p>
+      </div>
+      <div class="study-section">
+        <h2>Result</h2>
+        <p>The chat retains context between messages and reports backend availability. A cancelled request stops independently of the next one.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="https://tsohnle95.github.io/Neptune-AI-Chatbot/">Open the live demo</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>

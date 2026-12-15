@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The DinoBase · Tylon Sohnle</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+  </head>
+  <body class="case-study tall" style="--key: #7f3cac;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">The DinoBase</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> The DinoBase</h1>
+      <p class="lead">Our team built a searchable dinosaur gallery and an administration area that share one MySQL database.</p>
+      <figure>
+        <a href="img/landing.png"><img src="img/landing.png" alt="DinoBase dinosaur catalogue landing page" width="668" height="962"></a>
+        <figcaption>DinoBase dinosaur catalogue landing page</figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>One catalogue, two audiences</h2>
+        <p>The DinoBase serves two audiences — visitors who browse and search the collection, and the administrators who keep it accurate. Built by a team of four for a PHP/MySQL course, it runs as a complete Docker stack. I worked across the database and the PHP behind it: the schema, the search and pagination the gallery depends on, and the forms that write records back.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Search and filtering</b>
+            <p>Browse records by genus, species, era, size, weight and location, with paginated results.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Protected administration</b>
+            <p>Administrators maintain the catalogue behind sessions and hashed passwords, with no public registration.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Structured entries</b>
+            <p>Validated forms collect dinosaur details and images before saving records to the gallery.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Shared data</b>
+            <p>A normalized MySQL schema supports the public gallery and administration area.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>A complete local stack</b>
+            <p>Docker packages PHP, Apache and MySQL so the application starts with a single command.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>The schema is normalized around what the catalogue actually contains — dinosaurs, administrators, favourites and profile images — so each record is stored once and read wherever it is needed. Search and filtering run across genus, species, era, size, weight and location, and the gallery paginates the results. Every query that takes user input goes through prepared statements, and the admin forms validate their fields before a record is written.</p>
+        <p>The public gallery and the administration area read the same data through different paths: one is open, the other sits behind a session and hashed passwords. Docker packages MySQL, PHP and Apache, so the whole application starts locally with a single command.</p>
+      </div>
+      <div class="study-section">
+        <h2>Result</h2>
+        <p>Administrators maintain each entry once. Visitors can search the same records by species, era, size, weight or location.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="https://github.com/Tsohnle95/The-DinoBase">View the repository</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>

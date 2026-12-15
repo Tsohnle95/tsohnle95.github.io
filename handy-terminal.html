@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandyTerminal · Tylon Sohnle</title>
+    <meta name="description" content="I wanted to check a diff or start a build without switching away from my editor. HandyTerminal drops a live terminal from the top of the active display with a scroll gesture.">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ioskeley-mono.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/study-image.js" defer></script>
+  </head>
+  <body class="case-study" style="--key: #7ac4ef;">
+    <header>
+      <nav><a href="index.html">home</a> <span>/</span> <a href="projects.html">projects</a> <span>/</span> <span class="study-name">HandyTerminal</span></nav>
+    </header>
+    <section class="study">
+      <h1><span class="square"></span> HandyTerminal</h1>
+      <p class="lead">I wanted to check a diff or start a build without switching away from my editor. HandyTerminal drops a live terminal from the top of the active display with a scroll gesture.</p>
+      <figure>
+        <a href="img/handy-desktop.png"><img src="img/handy-desktop.png" alt="HandyTerminal showing Rust animation code and three passing tests above a violet desktop" width="3456" height="1944"></a>
+        <figcaption>The drop-down terminal covers the top of the desktop. This sample session shows the panel’s easing function and a test run.</figcaption>
+      </figure>
+      <div class="study-intro">
+        <h2>A shortcut that still types</h2>
+        <p>The backtick key was convenient for calling up a terminal. I also use it constantly in code. I made the scroll gesture the deciding input. Holding the key and scrolling down reveals the panel, scrolling up hides it, and tapping the key still types a backtick.</p>
+      </div>
+      <div class="features">
+        <h2>Features</h2>
+        <ul class="swatches">
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Immediate typing</b>
+            <p>The panel accepts keyboard input as it opens, without an extra click.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Independent tabs</b>
+            <p>Each tab has its own shell, working directory and scrollback.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>History search</b>
+            <p>Command-F finds text in earlier output. Return moves through the matches.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Session recovery</b>
+            <p>Restart a stuck shell in its tab while the other tabs keep running.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="study-section">
+        <h2>Implementation</h2>
+        <p>I replaced an earlier combination of a Hammerspoon script and a separate terminal app with one Rust application. An AppKit panel handles focus and positioning. Core Animation moves it into view, and the terminal grid draws its text with CoreText.</p>
+        <p>Each tab owns a pseudo-terminal. Hiding the panel changes its visibility while leaving the shell and its running jobs alone. Closing a tab ends that session. When its shell exits on its own, the tab disappears.</p>
+      </div>
+      <div class="study-section">
+        <h2>Result</h2>
+        <p>I can start a long command, hide the panel and return to its output with the same gesture. The app I was working in stays active underneath.</p>
+      </div>
+      <nav class="sources" aria-label="Project links">
+        <a href="parakeet-keyboard.html">Next project · Parakeet Keyboard</a>
+      </nav>
+    </section>
+    <footer><a href="projects.html">← projects</a></footer>
+    <dialog aria-label="Project screenshot"><button type="button" aria-label="Close screenshot">close ×</button> <img alt=""></dialog>
+  </body>
+</html>
