@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rebind · Tylon Sohnle</title>
-    <meta name="description" content="I built Rebind to configure a SteelSeries Sensei 310 and a Corsair K95 RGB Platinum on my Mac without keeping two vendor utilities running.">
+    <meta name="description" content="I got tired of looking up how to change a key binding in Corsair’s iCUE, so I built my own open-source mouse and keyboard app for macOS.">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ioskeley-mono.css">
@@ -17,57 +17,59 @@
     </header>
     <section class="study">
       <h1><span class="square"></span> Rebind</h1>
-      <p class="lead">I built Rebind to configure a SteelSeries Sensei 310 and a Corsair K95 RGB Platinum on my Mac without keeping two vendor utilities running.</p>
+      <p class="lead">I built Rebind in protest against Corsair’s iCUE. I really don’t think I should have to Google how to change the colour of my keyboard.</p>
       <figure>
         <a href="img/rebind.png"><img src="img/rebind.png" alt="Rebind showing the Sensei 310 beside the logo and wheel lighting controls" width="2944" height="1864"></a>
-        <figcaption>The Still redesign, with the Sensei 310 logo selected in the lighting editor.</figcaption>
+        <figcaption>I’ve selected the logo on my Sensei 310. I can change its colour independently of the scroll wheel.</figcaption>
       </figure>
       <div class="study-intro">
-        <h2>Show the part that will change</h2>
-        <p>A setting called “Zone 1” tells me very little when I’m looking at a mouse. In the new design, the hardware stays on the left and the editor stays on the right. Selecting the logo or scroll wheel shows which light the colour picker will change. On the keyboard, the same space shows the key I’m binding.</p>
+        <h2>How hard should this be?</h2>
+        <p>It wasn’t just the lighting. I’d go to change a key binding or create a new profile and somehow end up back on the internet looking up how to do it. These are some of the main reasons I’d open the software in the first place.</p>
+        <p>So I built my own little open-source app with one goal in mind. If you want to change something on your mouse or keyboard, it should be obvious where to click and exactly what’s going to change.</p>
       </div>
       <div class="features">
         <h2>Features</h2>
         <ul class="swatches">
           <li>
             <i aria-hidden="true"></i>
-            <b>Independent lighting</b>
-            <p>Pick separate colours for the mouse logo and wheel, or turn lighting off.</p>
+            <b>Profiles</b>
+            <p>Save a set of colours, bindings and sensitivity settings to load again later.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Sensitivity</b>
-            <p>Set two DPI presets for the Sensei’s physical toggle.</p>
+            <b>Lighting</b>
+            <p>Change the mouse logo and scroll wheel separately, turn them off or pick a colour for the whole keyboard.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Mouse buttons</b>
+            <p>Choose what each of the seven buttons on my Sensei 310 does.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Key bindings</b>
-            <p>Select a K95 G-key and assign a shortcut that macOS handles locally.</p>
+            <p>Assign a key or a shortcut to one of the G-keys on my K95.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Profiles</b>
-            <p>Save a group of settings and load it again before applying changes.</p>
-          </li>
-          <li>
-            <i aria-hidden="true"></i>
-            <b>Undo</b>
-            <p>Return to the previous settings after trying a change.</p>
+            <b>Sensitivity</b>
+            <p>Set DPI presets and cycle through them with the button on the mouse.</p>
           </li>
         </ul>
       </div>
       <div class="study-section">
-        <h2>Implementation</h2>
-        <p>I separated the Slint interface from the Rust code that communicates with each device. The editor holds the proposed values while a worker handles USB requests. That separation matters when I move a slider again before the first request finishes.</p>
-        <p>A profile on the Mac and a setting stored on the device have different lifetimes. Rebind keeps those operations separate. For example, a K95 shortcut is a local mapping, while saving Sensei settings to the mouse is an explicit action.</p>
+        <h2>Which one is “Zone 1”?</h2>
+        <p>If I want to change the colour of the logo on my mouse, I know exactly where the logo is. I have no idea whether it’s “Zone 1” or “Zone 2.” So I put the mouse right there in the window and made the logo selectable.</p>
+        <p>The keyboard works the same way. I can see which key I’ve selected while I’m deciding what to assign to it.</p>
         <figure>
           <a href="img/rebind-keyboard.png"><img src="img/rebind-keyboard.png" alt="Rebind K95 preview with G1 selected and mapped to Command, Shift and 4" width="2944" height="1864"></a>
-          <figcaption>The same layout with the K95 connected. The highlighted G1 key is assigned to the macOS screenshot shortcut.</figcaption>
+          <figcaption>Here I’ve assigned the macOS screenshot shortcut to G1 on my K95.</figcaption>
         </figure>
       </div>
       <div class="study-section">
-        <h2>Result</h2>
-        <p>I can switch from adjusting the mouse to assigning a keyboard shortcut in the same window, with the target and the proposed change visible together.</p>
+        <h2>What works so far</h2>
+        <p>Rebind is still early. I started with the two devices on my desk, a SteelSeries Sensei 310 and a Corsair K95 RGB Platinum. I wrote the device controls in Rust, and what I can offer depends on the hardware.</p>
+        <p>For example, I can save settings directly to my mouse, but my Mac handles the shortcuts I assign to the K95. I’d like to support more mice and keyboards as I go.</p>
       </div>
       <nav class="sources" aria-label="Project links">
         <a href="https://github.com/Tsohnle95/Rebind">View Rebind on GitHub</a>

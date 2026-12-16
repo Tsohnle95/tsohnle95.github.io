@@ -9,7 +9,7 @@ const projects = [
   },
   
   {
-    href: 'umbra.html', 
+    href: 'umbra.html', // wordism
     title: 'Umbra', 
     image: 'img/main-chatbot.png', 
     desc: 'A full-stack chatbot with streaming replies and conversation history, built without a framework.'
@@ -19,14 +19,14 @@ const projects = [
     href: 'vela.html', 
     title: 'Vela', 
     image: 'img/main-vela.png', 
-    desc: 'A native macOS workspace built in Rust for editing code, working with agents and reviewing changes.'
+    desc: 'I built my own code editor for macOS so I could keep the workflow I loved in VS Code and choose which AI providers I use.'
   },
   
   {
     href: 'rebind.html', 
     title: 'Rebind', 
     image: 'img/rebind.png', 
-    desc: 'A macOS app for adjusting mouse sensitivity, lighting and keyboard shortcuts on wired SteelSeries and Corsair devices.'
+    desc: 'I got tired of looking up how to change a key binding in Corsair’s iCUE, so I built my own open-source mouse and keyboard app for macOS.'
   },
   
   {
@@ -47,28 +47,28 @@ const projects = [
     href: 'handy-terminal.html',
     title: 'HandyTerminal',
     image: 'img/handy-thumb.png',
-    desc: 'A drop-down macOS terminal that keeps shell sessions running while the panel is hidden.'
+    desc: 'I got tired of having terminal windows all over my desktop, so I tucked them into one drop-down panel on my Mac.'
   },
 
   {
     href: 'parakeet-keyboard.html',
     title: 'Parakeet Keyboard',
     image: 'img/parakeet-letters.png',
-    desc: 'An Android keyboard fork that transcribes speech offline and inserts the result at the cursor.'
+    desc: 'I added offline dictation to HeliBoard so I could customize my Android keyboard and keep my voice recordings on my phone.'
   },
 
   {
     href: 'snapnote.html',
     title: 'SnapNote',
     image: 'img/snapnote-window.png',
-    desc: 'A floating macOS editor for marking up a screenshot and saving a note alongside it.'
+    desc: 'I built SnapNote so I could point at a problem on my screen, add a little context and paste it straight into a coding agent.'
   },
 
   {
     href: 'soundbar.html',
     title: 'Soundbar',
     image: 'img/soundbar.png',
-    desc: 'A macOS menu bar mixer with separate app sliders, mute controls and a master volume.'
+    desc: 'I built a volume mixer for macOS so I could turn Microsoft Teams way down without turning everything else down with it.'
   },
 
   {

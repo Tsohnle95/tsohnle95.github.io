@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SnapNote · Tylon Sohnle</title>
-    <meta name="description" content="SnapNote is a native macOS tool for capturing a region, marking up the image and saving a note alongside it. Watch the Float editor in action.">
+    <meta name="description" content="I built SnapNote so I could point at a problem on my screen, add a little context and paste it straight into a coding agent.">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ioskeley-mono.css">
@@ -18,7 +18,7 @@
     </header>
     <section class="study">
       <h1><span class="square"></span> SnapNote</h1>
-      <p class="lead">I built SnapNote to keep a screenshot and the change I want to make in one place. I can select part of the screen, mark it up and type a note without opening another app.</p>
+      <p class="lead">The more I worked with coding agents, the more I realized how much time I was spending trying to describe something I could literally point at on my screen.</p>
       <figure id="walkthrough">
         <video class="study-video" width="1800" height="1350" muted loop playsinline controls preload="metadata"
           poster="img/snapnote-float.jpg"
@@ -26,54 +26,54 @@
           aria-label="SnapNote walkthrough. I select the Moonrise poster, box the 9:30 PM showtime, draw an arrow and type a request to add the 8 PM gate time. I copy the reference and note, then save the annotated poster.">
           <a href="img/snapnote-float.mp4">Watch the SnapNote walkthrough</a>
         </video>
-        <figcaption>SnapNote on macOS · 19 seconds. I staged a poster review in the Float editor. <a href="img/snapnote-moonrise.png">View the saved PNG</a></figcaption>
+        <figcaption>I used a movie poster to show how I’d ask for a change. <a href="img/snapnote-moonrise.png">View the marked-up poster</a></figcaption>
       </figure>
       <div class="study-intro">
-        <h2>Two times, one poster</h2>
-        <p>The film starts at 9:30 PM, but the gates open at 8. Writing “add 8 PM” leaves it unclear whether the start time has changed. I boxed the time I wanted to keep, drew an arrow to it and asked for the gate time on the line below.</p>
+        <h2>Sometimes I don’t have the words yet</h2>
+        <p>Being able to articulate a problem in detail is an incredible skill to develop. Sometimes, though, I don’t understand the problem well enough to explain it yet. I just know what I’m looking at is wrong.</p>
+        <p>Even with speech-to-text, I’m still sitting there describing where to look. So I built SnapNote. I can grab part of my screen, draw an arrow right to the thing I’m talking about and type or dictate what I want to change underneath it.</p>
       </div>
       <div class="features">
         <h2>Features</h2>
         <ul class="swatches">
           <li>
             <i aria-hidden="true"></i>
-            <b>Region capture</b>
-            <p>Press <kbd>⌘B</kbd> and drag to select an area. The Float editor appears near the pointer with the note field ready for typing.</p>
+            <b>Capture</b>
+            <p>By default, I press <kbd>⌘B</kbd> and drag over the area I want. The screenshot opens with the cursor already in the note field.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Markup</b>
-            <p>The palette sits across the lower edge of the preview. I can draw freehand, add arrows and boxes, undo or redo a mark, or switch to Move to drag the window.</p>
+            <b>Mark it up</b>
+            <p>Draw freehand, box something in or point to it with an arrow.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Copy</b>
-            <p>Click <code>capture.png</code> to edit the screenshot reference. Press <kbd>⌘C</kbd> to copy the reference and note together. The green check confirms the copy and the editor stays open.</p>
+            <p><kbd>⌘C</kbd> puts the marked-up image, its file path and my note on the clipboard. What gets pasted depends on the app.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Save</b>
-            <p>Press <kbd>⌘B</kbd> again or click Save. SnapNote writes the marked-up PNG, a Markdown note and JSON metadata to one local folder.</p>
+            <b>Save for later</b>
+            <p>I press <kbd>⌘B</kbd> again to save the image and note locally. I can pull them up from Recent Captures.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Discard</b>
-            <p>Escape, a right-click or the close button discards the draft. Discarding also removes the image that a copied path points to.</p>
+            <p>Closing an unsaved capture deletes the draft, including the file its path points to.</p>
           </li>
         </ul>
       </div>
       <div class="study-section">
-        <h2>Implementation</h2>
-        <p>I split the Rust app into a menu-bar process that handles the shortcut and a separate egui editor that runs only while I need it. Closing the editor releases the renderer and image buffers.</p>
-        <p>The editor scales the preview to fit the window. I store each mark relative to the image bounds so the arrow still lands on the right spot when SnapNote draws it on the full-resolution PNG. That work runs off the UI thread.</p>
-        <p>SnapNote stages the PNG before I start typing and writes the metadata last. The path is available as soon as I want to copy it, and an interrupted save stays out of Recent Captures.</p>
+        <h2>What I’d actually ask an agent</h2>
+        <p>In the demo, the movie starts at 9:30 PM and the gates open at 8. I want both times on the poster. I box the existing time, point to it and add a note asking for the gate time on the line below. The marks show where I mean, so the note can be that short.</p>
+        <p>I built SnapNote in Rust. It writes the PNG to disk as soon as I take the screenshot, so even if the agent’s input only accepts text, a local agent with access to the file can open it from the path I paste.</p>
       </div>
       <div class="study-section">
-        <h2>Result</h2>
-        <p>I can paste the note and file path into a local coding agent that has access to the image. When I’m sending feedback to someone else, I attach the saved PNG and include the note.</p>
+        <h2>Pair that with speech-to-text</h2>
+        <p>This is where it’s been a gigantic time saver for me. I can point out a few different things in one screenshot, talk through what I want done with each of them and paste the whole thing in one go.</p>
       </div>
       <nav class="sources" aria-label="Project links">
-        <a href="https://github.com/Tsohnle95/snapnote">View SnapNote on github</a>
+        <a href="https://github.com/Tsohnle95/snapnote">View SnapNote on GitHub</a>
       </nav>
     </section>
     <footer><a href="projects.html">← projects</a></footer>

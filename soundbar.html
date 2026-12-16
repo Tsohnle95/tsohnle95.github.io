@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soundbar · Tylon Sohnle</title>
-    <meta name="description" content="I wanted to turn down music during a call without lowering the call itself. Soundbar puts the active output, total volume and individual app levels in one menu bar popover.">
+    <meta name="description" content="I built a volume mixer for macOS so I could turn Microsoft Teams way down without turning everything else down with it.">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ioskeley-mono.css">
@@ -17,14 +17,15 @@
     </header>
     <section class="study">
       <h1><span class="square"></span> Soundbar</h1>
-      <p class="lead">I wanted to turn down music during a call without lowering the call itself. Soundbar puts the active output, total volume and individual app levels in one menu bar popover.</p>
+      <p class="lead">While I was studying full-stack development at NAIT, I wanted to be able to nearly mute my instructors on Microsoft Teams. That’s honestly why I built Soundbar.</p>
       <figure>
         <a href="img/soundbar.png"><img src="img/soundbar.png" alt="Soundbar mixer showing MacBook Pro Speakers, a master slider and four application volume controls" width="1360" height="1200"></a>
-        <figcaption>Soundbar’s native mixer with sample audio levels. QuickTime Player is muted independently.</figcaption>
+        <figcaption>In this example I’ve muted QuickTime Player. The other three apps keep playing at their own levels.</figcaption>
       </figure>
       <div class="study-intro">
-        <h2>One slider per application</h2>
-        <p>A browser can send sound through several helper processes. A list of those processes makes it hard to tell which slider changes the browser. Soundbar groups them under the app name and icon, then applies the chosen level to the whole group.</p>
+        <h2>One thing I missed about Windows</h2>
+        <p>Sometimes I’d already figured out what we were going over in class and wanted to work ahead. I still wanted to be in the meeting, but it’s pretty hard to focus on your own work with someone talking in your ear.</p>
+        <p>On Windows I could just open the volume mixer and turn Teams down. I went looking for the same thing on my Mac. Turns out macOS doesn’t give you a volume slider for each app, so I made my own mixer and put it in the menu bar.</p>
       </div>
       <div class="features">
         <h2>Features</h2>
@@ -32,41 +33,41 @@
           <li>
             <i aria-hidden="true"></i>
             <b>App volume</b>
-            <p>Adjust each playing app independently, up to its original output level.</p>
+            <p>I can turn Teams down as low as I want and leave everything else where it is.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Mute</b>
-            <p>Silence one app and restore its previous level without moving the slider.</p>
+            <p>Mute an app and bring it back at the same volume.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Output selection</b>
-            <p>Choose the output device directly from the mixer.</p>
+            <b>Audio output</b>
+            <p>Switch between speakers, headphones and other outputs right in the mixer.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Keyboard controls</b>
-            <p>Use the volume keys or the Corsair volume wheel to adjust the total level.</p>
+            <b>Master volume</b>
+            <p>The volume keys on my Mac and the wheel on my Corsair keyboard still control the whole mix.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Remembered levels</b>
-            <p>Soundbar stores volume and mute preferences by application identifier.</p>
+            <b>Saved levels</b>
+            <p>Soundbar remembers where I left each app’s slider and whether I muted it.</p>
           </li>
         </ul>
       </div>
       <div class="study-section">
-        <h2>Implementation</h2>
-        <p>I built the mixer in SwiftUI and used Core Audio to identify processes with active audio output. Process taps feed a shared private aggregate device. An audio callback applies the gain for each app.</p>
-        <p>Some USB interfaces expose no writable system volume. For those devices I added an optional virtual output that adjusts the level before forwarding audio to the physical interface. The listener chooses when to use it.</p>
+        <h2>One app, one slider</h2>
+        <p>A browser can have several processes playing audio at once. I have no idea which one is playing the video I’m watching, and I don’t want to have to figure that out every time I adjust the volume.</p>
+        <p>I used Core Audio to find those processes and group them by app. The SwiftUI mixer shows one slider for the browser, and moving it adjusts all of those processes together.</p>
       </div>
       <div class="study-section">
-        <h2>Result</h2>
-        <p>The same popover handles two different adjustments. I can quiet one source with its own slider, or change the level of the whole mix with the keyboard.</p>
+        <h2>While I was at it</h2>
+        <p>Some USB audio interfaces won’t let macOS change their volume at all. I added an optional virtual output for those. Soundbar adjusts the volume before the audio reaches the interface, so I can still use the volume wheel on my keyboard.</p>
       </div>
       <nav class="sources" aria-label="Project links">
-        <a href="https://github.com/Tsohnle95/soundbar">View HandyTerminal on github</a>
+        <a href="https://github.com/Tsohnle95/soundbar">View Soundbar on GitHub</a>
       </nav>
     </section>
     <footer><a href="projects.html">← projects</a></footer>

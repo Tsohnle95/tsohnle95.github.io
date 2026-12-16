@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HandyTerminal · Tylon Sohnle</title>
-    <meta name="description" content="I wanted to check a diff or start a build without switching away from my editor. HandyTerminal drops a live terminal from the top of the active display with a scroll gesture.">
+    <meta name="description" content="I got tired of having terminal windows all over my desktop, so I tucked them into one drop-down panel on my Mac.">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ioskeley-mono.css">
@@ -17,51 +17,52 @@
     </header>
     <section class="study">
       <h1><span class="square"></span> HandyTerminal</h1>
-      <p class="lead">I wanted to check a diff or start a build without switching away from my editor. HandyTerminal drops a live terminal from the top of the active display with a scroll gesture.</p>
+      <p class="lead">When I’m multitasking, my desktop gets pretty hectic pretty quickly. I’d have terminal windows everywhere, and half the time I just wanted them all out of my way.</p>
       <figure>
         <a href="img/handy-desktop.png"><img src="img/handy-desktop.png" alt="HandyTerminal showing Rust animation code and three passing tests above a violet desktop" width="3456" height="1944"></a>
-        <figcaption>The drop-down terminal covers the top of the desktop. This sample session shows the panel’s easing function and a test run.</figcaption>
+        <figcaption>Here I’ve pulled the tray down to run some tests.</figcaption>
       </figure>
       <div class="study-intro">
-        <h2>A shortcut that still types</h2>
-        <p>The backtick key was convenient for calling up a terminal. I also use it constantly in code. I made the scroll gesture the deciding input. Holding the key and scrolling down reveals the panel, scrolling up hides it, and tapping the key still types a backtick.</p>
+        <h2>Where do I put all these terminals?</h2>
+        <p>I wanted to keep every session running, swap between them quickly and then get the whole thing off my screen until I needed it again.</p>
+        <p>With HandyTerminal, I hold the backtick key <kbd>&#96;</kbd> and scroll down. A tray slides down from the top of whichever screen I’m on, with all my terminals in tabs. When I’m done, I scroll it right back up.</p>
       </div>
       <div class="features">
         <h2>Features</h2>
         <ul class="swatches">
           <li>
             <i aria-hidden="true"></i>
-            <b>Immediate typing</b>
-            <p>The panel accepts keyboard input as it opens, without an extra click.</p>
+            <b>Start typing</b>
+            <p>The terminal takes focus as it slides down. I can type right away.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Independent tabs</b>
-            <p>Each tab has its own shell, working directory and scrollback.</p>
+            <b>Manage tabs</b>
+            <p><kbd>⌘T</kbd> opens a terminal and <kbd>⌘W</kbd> closes just the one I’m in.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>History search</b>
-            <p>Command-F finds text in earlier output. Return moves through the matches.</p>
+            <b>Jump between sessions</b>
+            <p>I use <kbd>⌘1</kbd> through <kbd>⌘9</kbd> to go straight to a tab.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Session recovery</b>
-            <p>Restart a stuck shell in its tab while the other tabs keep running.</p>
+            <b>Search output</b>
+            <p><kbd>⌘F</kbd> searches earlier output. Return takes me to the next match.</p>
           </li>
         </ul>
       </div>
       <div class="study-section">
-        <h2>Implementation</h2>
-        <p>I replaced an earlier combination of a Hammerspoon script and a separate terminal app with one Rust application. An AppKit panel handles focus and positioning. Core Animation moves it into view, and the terminal grid draws its text with CoreText.</p>
-        <p>Each tab owns a pseudo-terminal. Hiding the panel changes its visibility while leaving the shell and its running jobs alone. Closing a tab ends that session. When its shell exits on its own, the tab disappears.</p>
+        <h2>Why the scroll gesture?</h2>
+        <p>I use backticks all the time when I’m writing code. It would get annoying pretty quickly if my terminal popped up every time I typed one. Tapping the key still types a backtick. Holding it and scrolling tells HandyTerminal I want the tray.</p>
       </div>
       <div class="study-section">
-        <h2>Result</h2>
-        <p>I can start a long command, hide the panel and return to its output with the same gesture. The app I was working in stays active underneath.</p>
+        <h2>What keeps running</h2>
+        <p>I originally had a Hammerspoon script and a separate terminal app doing this. I replaced both with one Rust app. Each tab has its own shell, working directory and command history.</p>
+        <p>If I kick off a build and slide the tray away, the build keeps going. When I pull it back down, all the output is right there. I only close the tab when I’m actually done with that session.</p>
       </div>
       <nav class="sources" aria-label="Project links">
-        <a href="https://github.com/Tsohnle95/handyterminal">View HandyTerminal on github</a>
+        <a href="https://github.com/Tsohnle95/handyterminal">View HandyTerminal on GitHub</a>
       </nav>
     </section>
     <footer><a href="projects.html">← projects</a></footer>

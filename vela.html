@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vela · Tylon Sohnle</title>
+    <meta name="description" content="I built my own code editor for macOS so I could keep the workflow I loved in VS Code and choose which AI providers I use.">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ioskeley-mono.css">
@@ -17,7 +18,7 @@
     </header>
     <section class="study">
       <h1><span class="square"></span> Vela</h1>
-      <p class="lead">I built Vela in Rust as a native macOS workspace. I can edit a file, ask a coding agent about the lines in front of me and review its changes in the same window.</p>
+      <p class="lead">When I started learning web development in 2024, VS Code was my jam. It was also the only editor I knew. By the time I was getting comfortable with it, everyone had a different idea of what a code editor should look like.</p>
       <figure id="walkthrough">
         <video class="study-video" width="1920" height="1200" muted loop playsinline controls preload="metadata"
           poster="img/vela-native.png"
@@ -25,50 +26,59 @@
           aria-label="Vela in Midnight. I edit a playback timer, ask why 65 seconds displays as 1:5 and use Agent Mode to fix it. I review both diffs and run five tests in the terminal.">
           <a href="img/vela-native.mp4">Watch the Vela walkthrough</a>
         </video>
-        <figcaption>Vela · Midnight theme</figcaption>
+        <figcaption>Fixing a playback timer in Vela with the Midnight theme.</figcaption>
       </figure>
       <div class="study-intro">
-        <h2>Keeping the code in view</h2>
-        <p>When I ask an agent about a bug, I usually have a file open and a theory about what went wrong. I want to check the answer against the code before I ask it to change anything. That’s why Vela starts with a conversation beside the editor and lets me expand it into Agent Mode when the task grows.</p>
+        <h2>I really liked having the agent on the right</h2>
+        <p>All of a sudden I could have an agent working alongside me in the same directory. I could watch it edit a file, poke around in other files, write some code myself and go through the changes with it. That was pretty revolutionary to me at the time.</p>
+        <p>I loved that setup in VS Code and later in Antigravity. Then I started seeing apps where the editor and file tree had disappeared altogether and all I had in front of me was a chat box. Sometimes that’s exactly what I want. Other times I want to get in there and work on the code myself.</p>
+        <p>So I took the parts I liked from the editors I’d used and built Vela.</p>
       </div>
       <div class="features">
         <h2>Features</h2>
         <ul class="swatches">
           <li>
             <i aria-hidden="true"></i>
+            <b>Files and editor</b>
+            <p>I can create and organize files, split the editor and work on two files side by side.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
             <b>Agent panel</b>
-            <p>Follow a response as it streams in. Expand a tool call to inspect the command, output or file edit.</p>
+            <p>I keep the conversation on the right where I like it, or close it when I’m working on my own.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Agent Mode</b>
-            <p>Tile up to eight sessions. Each keeps its own draft, scroll position, model and permission requests.</p>
+            <p>When I just want to talk to an agent, I can give it the whole window. I can also tile up to eight sessions.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
-            <b>Native editor</b>
-            <p>Split the editor, jump between files and resolve conflicts when another tool changes an open file.</p>
-          </li>
-          <li>
-            <i aria-hidden="true"></i>
-            <b>Change review</b>
-            <p>Open a Git diff alongside the conversation to check what changed and why.</p>
+            <b>Changes</b>
+            <p>I can go through the Git diff file by file and see exactly what the agent edited.</p>
           </li>
           <li>
             <i aria-hidden="true"></i>
             <b>Terminal and browser</b>
-            <p>Run tests in a terminal or open a local preview while the agent keeps working.</p>
+            <p>I can run a local server and check the site in Vela’s built-in browser.</p>
+          </li>
+          <li>
+            <i aria-hidden="true"></i>
+            <b>Appearance</b>
+            <p>I spend a ridiculous amount of time staring at my editor. Sometimes I just want to change the colours.</p>
           </li>
         </ul>
       </div>
       <div class="study-section">
-        <h2>Implementation</h2>
-        <p>I built the interface with GPUI. A Rust engine runs file operations, Git commands and agent connections on Tokio. An adapter connects to the local OpenCode service and turns its event stream into updates for the session.</p>
-        <p>A single reply can include paragraphs, code, commands and several rounds of edits. Vela keeps those pieces in order and draws the visible portion of the transcript. Recently used sessions stay in memory so I can switch back to a long conversation without rebuilding it from scratch.</p>
+        <h2>I wanted to choose who I was paying</h2>
+        <p>The more I used agents, the more tokens I went through. The free and cheaper plans weren’t cutting it anymore. Some of the extensions I liked would only take API keys from certain providers. Why should my choice of editor decide who I buy tokens from?</p>
+        <p>This ended up being one of the biggest parts of Vela for me. I built the app in Rust and connected it to two open-source agent runtimes, OpenCode and DeepSeek Harness. I can switch between them and bring my own credentials for the providers they support.</p>
+        <p>If I want to try a different provider, I get to keep my editor and the whole setup I’ve gotten used to.</p>
       </div>
       <div class="study-section">
-        <h2>From a question to a tested fix</h2>
-        <p>In the walkthrough, I round the playback time down to whole seconds. The player still shows <code>1:5</code> where I expect <code>1:05</code>. In Agent Mode, I ask for a fix and tests around the minute boundary. I open Changes to compare the old and new labels, check the test cases for <code>0:59</code> and <code>1:00</code>, then run all five tests in the terminal.</p>
+        <h2>When I use both views</h2>
+        <p>In the video, I’m working on a playback timer. I’ve rounded the time down to whole seconds, but 65 seconds still shows up as <code>1:5</code>. I want <code>1:05</code>.</p>
+        <p>I switch to Agent Mode and ask for a fix and a few tests around the one-minute mark. Then I’m right back in the code, checking the diff for <code>0:59</code> and <code>1:00</code> and running all five tests in the terminal. I like having the freedom to go back and forth like that.</p>
       </div>
       <nav class="sources" aria-label="Project links">
         <a href="https://github.com/Tsohnle95/vela">View source on GitHub</a>
